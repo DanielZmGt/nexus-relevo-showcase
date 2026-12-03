@@ -1,0 +1,16 @@
+name = "nexus-relevo"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[durable_objects.bindings]]
+name = "TENANT_RELAY"
+class_name = "TenantRelay"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TenantRelay"]
+
+[vars]
+RELEVO_PUB_KEY = ""   # issuer public key (base64, 32 bytes); empty = reject everything
+RELEVO_DENYLIST = ""
